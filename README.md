@@ -7,6 +7,15 @@ true or not, and stay on board longer than the others.
 It is an original game in the family of hidden-role bluffing games: its own crew, rules text
 and drawings. The whole game is in `index.html`: open it to play against bots.
 
+**[Play now](https://jeanclawd.github.io/fond-de-cale/)**
+
+## Install
+
+- **Android, desktop Chrome or Edge:** tap **Install the app** on the first screen.
+- **iPhone and iPad:** tap Share, then **Add to Home Screen**.
+
+Once installed, games against bots work offline.
+
 ## Rules in short
 
 - You start with 2 hidden sailors and 2 coins. No sailors left: overboard. Last one on board wins.
@@ -26,7 +35,7 @@ Without a sailor: scavenge 1 coin, empty the hold, or pay 7 for a mutiny (a play
 
 ## Playing with friends
 
-This needs the folder to be served over https. The host opens a table and the others scan the QR
+The host opens a table and the others scan the QR
 code. Phones talk directly over WebRTC, introduced by public Nostr relays through
 [Trystero](https://github.com/dmotz/trystero). If a direct connection is blocked, moves go through
 those relays, encrypted per phone. The host's phone runs the game, checks every move and never sends

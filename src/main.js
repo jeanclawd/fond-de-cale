@@ -86,7 +86,7 @@ function home() {
   return `<div class="cover"><div class="fan">${['turtle', 'rat', 'octopus', 'gull', 'swordfish'].map(r => card({ r })).join('')}</div><h1>${t('title')}</h1><p>${t('sub')}</p></div>
   <div class="menu"><label class="field"><span>${t('name')}</span><input id="name" maxlength="14" autocomplete="given-name" value="${esc(name)}"></label>
   ${canShare ? online + `<button data-a="solo">${t('solo')}</button>` : `<button class="go" data-a="solo">${t('solo')}</button>`}${sv && !h ? `<button data-a="resume">${t('resume')} ${sv.code}</button>` : ''}
-  <button class="quiet" data-a="rules">${t('rules')}</button></div>`;
+  ${canInstall() ? `<button data-a="install">${t('install')}</button>` : ''}<button class="quiet" data-a="rules">${t('rules')}</button></div>`;
 }
 function qr(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg class="qr" viewBox="-2 -2 ${n + 4} ${n + 4}" role="img" aria-label="QR ${code}"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#15262b"/></svg>`; }
 function lobby() {
@@ -104,6 +104,7 @@ function rulesPage() {
 }
 function screen() {
   if (dialog === 'rules') return rulesPage();
+  if (dialog === 'install') return `<div class="menu"><h2>${t('installT')}</h2><ol class="help">${TXT[lang].installHelp.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button class="go" data-a="close">${t('close')}</button></div>`;
   if (dialog === 'leave') return `<div class="menu"><h2>${t('gone')}</h2>${mode === 'host' ? `<p>${t('hostGone')}</p>` : ''}<div class="row"><button data-a="close">${t('stay')}</button><button class="liar" data-a="quit">${t('leave')}</button></div></div>`;
   if (mode === 'home') return home();
   if (mode === 'guest' && (net !== 'on' || !view)) return `<div class="menu"><p class="wait"><b>${t(net || 'find')}</b></p>${net === 'busy' || net === 'full' ? '' : `<p class="note">${t('findHelp')}</p>`}<button data-a="quit">${t('leave')}</button></div>`;
@@ -142,7 +143,22 @@ function resumeTable() { enter('host', Host.saved().code); Host.resume(onView); 
 async function quit() { if (leaving) return; leaving = true; const m = mode; mode = 'home'; dialog = ''; view = null; session(null); setHash(''); render(); lock?.release?.().catch(() => { }); lock = null; await (m === 'guest' ? Guest.stop() : Host.stop()); leaving = false; render(); }
 async function share() { try { if (navigator.share) return await navigator.share({ title: t('title'), url: link }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(link); toast(t('copied')); } catch { toast(link); } }
 
+/* ---------- APP: install ---------- */
+const installed = () => navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let prompter = null;
+const canInstall = () => !installed() && !!(prompter || (isApple && location.protocol === 'https:'));
+async function install() {
+  keepName();
+  if (!prompter) { dialog = 'install'; return render(); } // iPhones have no install prompt, so explain the steps
+  const p = prompter; prompter = null; try { await p.prompt(); } catch { } render();
+}
+const refreshHome = () => { if (mode === 'home' && !dialog) { keepName(); render(); } };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompter = e; refreshHome(); });
+addEventListener('appinstalled', () => { prompter = null; refreshHome(); });
+
 const actions = {
+  install,
   host() { if (!takeName() || leaving) return; enter('host', newCode()); Host.start(code, name, onView); toast(t('keep')); },
   solo() { if (leaving) return; keepName(); name = name.trim(); if (name) store.set('fdc-name', name); enter('solo', ''); Host.start('', name || t('you'), onView); for (let i = 0; i < 3; i++) Host.addBot(); },
   join() { const c = hashCode() || clean($('#code')?.value); if (!takeName() || leaving) return; if (c.length !== 5) { toast(t('codeNeed')); $('#code')?.focus(); return; } joinTable(c); },
