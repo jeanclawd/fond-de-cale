@@ -1,0 +1,16 @@
+{
+  "name": "Fond de Cale",
+  "short_name": "Fond de Cale",
+  "description": "A lying game for 2 to 6 sailors. Phones connect directly, with no game server.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17383d",
+  "theme_color": "#17383d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

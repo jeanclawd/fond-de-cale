@@ -1,0 +1,18 @@
+{
+  "name": "fond-de-cale",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/rules.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/grenze-gotisch": "^6.0.2",
+    "@fontsource/alegreya-sans": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "qrcode-generator": "^2.0.4",
+    "trystero": "^0.27.1",
+    "ws": "^8.23.4"
+  }
+}
