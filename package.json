@@ -2,6 +2,7 @@
   "name": "fond-de-cale",
   "version": "0.1.0",
   "private": true,
+  "license": "BSD-3-Clause",
   "scripts": {
     "build": "node build.mjs",
     "test": "node test/rules.cjs"

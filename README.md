@@ -52,4 +52,6 @@ node test/relay.cjs     # local relay and web server, needed by the next one
 node test/p2p.mjs       # a game on 3 phones; BLOCK=1 without direct connections
 ```
 
-Bundled libraries and fonts keep their own licences, listed in `THIRD_PARTY_LICENSES.txt`.
+## Licence
+
+BSD-3-Clause, see `LICENSE`. Bundled libraries and fonts keep their own licences, listed in `THIRD_PARTY_LICENSES.txt`.
